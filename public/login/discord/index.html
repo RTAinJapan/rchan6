@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
@@ -9,12 +9,12 @@
     <script>
       var code = window.location.search
         .split('&')
-        .filter(query => query.match(/code/))
+        .filter((query) => query.match(/code/))
         .join()
         .split('=')[1];
       var token = window.location.hash
         .split('&')
-        .filter(query => query.match(/access_token/))
+        .filter((query) => query.match(/access_token/))
         .join()
         .split('=')[1];
       if (code) {
@@ -22,13 +22,13 @@
       } else if (token) {
         var expireBase = window.location.hash
           .split('&')
-          .filter(query => query.match(/expires_in/))
+          .filter((query) => query.match(/expires_in/))
           .join()
           .split('=')[1];
 
         var state = window.location.hash
           .split('&')
-          .filter(query => query.match(/state/))
+          .filter((query) => query.match(/state/))
           .join()
           .split('=')[1];
 

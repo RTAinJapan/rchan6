@@ -91,7 +91,7 @@ const main = async (list: { message: string; discordId: string; code: string; fi
     }
 
     // ログアウト
-    client.destroy();
+    void client.destroy();
   } catch (error) {
     console.error('何かエラーがあった');
     console.error(error);

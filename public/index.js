@@ -56,7 +56,7 @@ const createSample = (isAll, isSend) => {
     fileRdr.onload = () => {
       // console.log(fileRdr.result.toString());
 
-      let sendToList = fileRdr.result.toString();
+      let sendToList = typeof fileRdr.result === 'string' ? fileRdr.result : '';
 
       const data = {
         message,
@@ -80,7 +80,11 @@ const createSample = (isAll, isSend) => {
             toggleDisable(false);
           });
       } else {
-        fetch(`/createSample?isall=${isAll}`, { method: 'post', headers: { Authorization: `Bearer ${discordToken}`, 'content-type': 'application/json' }, body: JSON.stringify(data) })
+        fetch(`/createSample?isall=${isAll}`, {
+          method: 'post',
+          headers: { Authorization: `Bearer ${discordToken}`, 'content-type': 'application/json' },
+          body: JSON.stringify(data),
+        })
           .then((res) => res.json())
           .then((res) => {
             console.log(res);
@@ -124,7 +128,7 @@ if (!discordToken) {
   $('#login').prop('disabled', false);
 } else {
   if (new Date().getTime() < Number(discordExpire)) {
-    fetch(`/checkUser`, { method: 'post', headers: { Authorization: `Bearer ${discordToken}`, 'content-type': 'application/json' } })
+    void fetch(`/checkUser`, { method: 'post', headers: { Authorization: `Bearer ${discordToken}`, 'content-type': 'application/json' } })
       .then((res) => res.json())
       .then((res) => {
         const userInfo = res.data;

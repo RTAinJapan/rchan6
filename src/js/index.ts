@@ -29,17 +29,17 @@ app.get('/getLoginUrl', (req, res) => {
 
 app.post('/checkUser', (req, res) => {
   console.log(`POST /checkUser`);
-  checkUserInner(req, res);
+  void checkUserInner(req, res);
 });
 
 app.post('/createSample', (req, res) => {
   console.log(`POST /createSample`);
-  createSampleInner(req, res);
+  void createSampleInner(req, res);
 });
 
 app.post('/sendDM', (req, res) => {
   console.log(`POST /sendDM`);
-  sendDMInner(req, res);
+  void sendDMInner(req, res);
 });
 
 app.listen(config.port, () => {
