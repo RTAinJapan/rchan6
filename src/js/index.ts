@@ -1,15 +1,15 @@
 import express from 'express';
 import { parse } from 'csv-parse/sync';
 import fs from 'fs-extra';
-import config from './config';
+import config from './config.js';
 
 type ExpressFunc = Parameters<typeof app.get>[1];
 type ExpressRequest = Parameters<ExpressFunc>[0];
 type ExpressResponse = Parameters<ExpressFunc>[1];
 
-import checkUser from './checkUser';
-import createqr from './createqr';
-import sendqr from './sendqr';
+import checkUser from './checkUser.js';
+import createqr from './createqr.js';
+import sendqr from './sendqr.js';
 
 const app = express();
 app.use(express.json());
@@ -100,7 +100,7 @@ const createSampleInner = async (req: ExpressRequest, res: ExpressResponse) => {
     const isAll = req.query.isall === 'true';
     const message: string = req.body.message;
     const sendToListCsv: string = req.body.sendToList;
-    const sendToList: string[] = parse(sendToListCsv);
+    const sendToList: string[][] = parse(sendToListCsv);
     sendToList.shift(); // 1行目はヘッダーなので
 
     // console.log(isAll);
@@ -163,7 +163,7 @@ const sendDMInner = async (req: ExpressRequest, res: ExpressResponse) => {
 
     const message: string = req.body.message;
     const sendToListCsv: string = req.body.sendToList;
-    const sendToList: string[] = parse(sendToListCsv);
+    const sendToList: string[][] = parse(sendToListCsv);
     sendToList.shift(); // 1行目はヘッダーなので
 
     const sendList: {

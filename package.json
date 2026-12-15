@@ -2,6 +2,7 @@
   "name": "rchan6",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "",
   "main": "build/js/index.js",
   "engines": {
@@ -9,14 +10,14 @@
   },
   "dependencies": {
     "axios": "^1.8.2",
-    "csv-parse": "^5.6.0",
+    "csv-parse": "^7.0.3",
     "discord.js": "^14.18.0",
-    "express": "^4.21.2",
+    "express": "^5.3.0",
     "fs-extra": "^11.3.0",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "@types/express": "^5.0.0",
+    "@types/express": "^5.0.6",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.5",

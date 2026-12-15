@@ -1,6 +1,6 @@
-import Discord from 'discord.js';
+import * as Discord from 'discord.js';
 import fs from 'fs-extra';
-import config from './config';
+import config from './config.js';
 
 const sleep = (msec: number) => new Promise((resolve) => setTimeout(resolve, msec));
 
