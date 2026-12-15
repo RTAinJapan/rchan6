@@ -1,5 +1,5 @@
 import axios from 'axios';
-import config from './config';
+import config from './config.js';
 
 const main = async (token: string): Promise<{ status: 'ok' | 'ng'; message: string }> => {
   try {

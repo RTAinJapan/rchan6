@@ -40,7 +40,6 @@ input {
   background-color: gray;
 }
 
-
 textarea {
   color: black;
   width: 600px;
@@ -48,6 +47,7 @@ textarea {
   font-size: large;
 }
 
-table, th {
+table,
+th {
   border: 1px solid;
 }

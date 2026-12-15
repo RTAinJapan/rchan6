@@ -1,6 +1,6 @@
-import Discord from 'discord.js';
+import * as Discord from 'discord.js';
 import fs from 'fs-extra';
-import config from './config';
+import config from './config.js';
 
 const sleep = (msec: number) => new Promise((resolve) => setTimeout(resolve, msec));
 
@@ -91,7 +91,7 @@ const main = async (list: { message: string; discordId: string; code: string; fi
     }
 
     // ログアウト
-    client.destroy();
+    void client.destroy();
   } catch (error) {
     console.error('何かエラーがあった');
     console.error(error);
